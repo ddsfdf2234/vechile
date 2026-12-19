@@ -1,0 +1,124 @@
+﻿<Page x:Class="vechile.Pages.CartPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Корзина — Аренда транспорта"
+      Background="LightBlue">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Корзина"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,10">
+            <TextBlock Text="Откуда:"
+                       VerticalAlignment="Center"
+                       Margin="0,0,5,0"/>
+            <ComboBox x:Name="cmbPickup"
+                      Width="200"
+                      Margin="0,0,20,0"/>
+
+            <TextBlock Text="Куда:"
+                       VerticalAlignment="Center"
+                       Margin="0,0,5,0"/>
+            <ComboBox x:Name="cmbReturn"
+                      Width="200"/>
+        </StackPanel>
+
+        <ListView x:Name="listCart" Grid.Row="2">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="#70B2AF"
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            Margin="5"
+                            Padding="10"
+                            Background="#D2F6E7">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="100"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock FontWeight="Bold"
+                                           Text="{Binding Brand}"
+                                           TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Model}"
+                                           TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding SerialNumber}"/>
+                                <TextBlock Text="{Binding TariffName}"/>
+                            </StackPanel>
+
+                            <TextBlock Grid.Column="1"
+                                       VerticalAlignment="Center"
+                                       Text="{Binding PriceText}"/>
+
+                            <TextBox Grid.Column="2"
+                                     Text="{Binding RentalHours}"
+                                     VerticalContentAlignment="Center"
+                                     LostFocus="Hours_LostFocus"
+                                     ToolTip="Часов аренды"/>
+
+                            <TextBlock Grid.Column="3"
+                                       VerticalAlignment="Center"
+                                       FontWeight="Bold"
+                                       Text="{Binding TotalPrice}"/>
+
+                            <Button Grid.Column="4"
+                                    Content="Удалить"
+                                    Background="#ff8080"
+                                    Click="Remove_Click"
+                                    Tag="{Binding}"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0">
+            <TextBlock x:Name="tbTotal"
+                       FontSize="20"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"
+                       Margin="0,0,20,0"/>
+            <Button Content="Оформить заказ"
+                    Width="180"
+                    Height="40"
+                    Margin="5"
+                    Background="Green"
+                    Foreground="White"
+                    Click="Checkout_Click"/>
+            <Button Content="Очистить"
+                    Width="120"
+                    Height="40"
+                    Margin="5"
+                    Background="#AAAAAA"
+                    Foreground="White"
+                    Click="Clear_Click"/>
+            <Button Content="Назад"
+                    Width="120"
+                    Height="40"
+                    Margin="5"
+                    Background="Gray"
+                    Foreground="White"
+                    Click="Back_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

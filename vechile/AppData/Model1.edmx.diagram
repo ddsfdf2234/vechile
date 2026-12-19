@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="fb63e9c6d4d548ac8dbe1fa6ba07f8da" Name="Diagram1" ZoomLevel="55">
+        <EntityTypeShape EntityType="rental_dbModel.carts" Width="1.5" PointX="11.875" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="rental_dbModel.order_items" Width="1.5" PointX="10" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="rental_dbModel.orders" Width="1.5" PointX="3" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="rental_dbModel.payments" Width="1.5" PointX="5.25" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="rental_dbModel.pricing_tariffs" Width="1.5" PointX="5.125" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="rental_dbModel.rental_points" Width="1.5" PointX="0.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="rental_dbModel.roles" Width="1.5" PointX="4.25" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="rental_dbModel.statuses" Width="1.5" PointX="0.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="rental_dbModel.sysdiagrams" Width="1.5" PointX="7.75" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="rental_dbModel.users" Width="1.5" PointX="7.75" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="rental_dbModel.vehicle_models" Width="1.5" PointX="0.75" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="rental_dbModel.vehicle_types" Width="1.5" PointX="1.5" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="rental_dbModel.vehicles" Width="1.5" PointX="7.375" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="rental_dbModel.warehouse" Width="1.5" PointX="3" PointY="3.25" IsExpanded="true" />
+        <AssociationConnector Association="rental_dbModel.FK__carts__tariff_id__656C112C" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__carts__user_id__6383C8BA" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__carts__vehicle_i__6477ECF3" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__order_ite__order__6E01572D" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__order_ite__tarif__6FE99F9F" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__order_ite__vehic__6EF57B66" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__orders__pickup_p__693CA210" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__orders__return_p__6A30C649" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__orders__status_i__6B24EA82" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__orders__user_id__68487DD7" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__payments__order___72C60C4A" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__payments__status__73BA3083" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__pricing_t__statu__5629CD9C" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__vehicles__curren__5FB337D6" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__warehouse__point__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__users__role_id__4CA06362" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__vehicles__status__60A75C0F" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__vehicle_m__type___5165187F" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__vehicles__model___5EBF139D" ManuallyRouted="false" />
+        <AssociationConnector Association="rental_dbModel.FK__warehouse__model__5AEE82B9" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,142 @@
+﻿<Page x:Class="vechile.Pages.AddOrderPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="AddOrderPage"
+      Background="LightBlue">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="tbHeader"
+                   Grid.Row="0"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   Margin="0,0,0,10"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Клиент: *" VerticalAlignment="Center" Width="80" Foreground="Red"/>
+                <ComboBox x:Name="cbClient" Width="280" DisplayMemberPath="full_name"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Статус: *" VerticalAlignment="Center" Width="80" Foreground="Red"/>
+                <ComboBox x:Name="cbStatus" Width="200" DisplayMemberPath="status_name"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Откуда: *" VerticalAlignment="Center" Width="80" Foreground="Red"/>
+                <ComboBox x:Name="cbPickup" Width="280" DisplayMemberPath="point_name"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Куда: *" VerticalAlignment="Center" Width="80" Foreground="Red"/>
+                <ComboBox x:Name="cbReturn" Width="200" DisplayMemberPath="point_name"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Дата: *" VerticalAlignment="Center" Width="80" Foreground="Red"/>
+                <DatePicker x:Name="dpDate" Width="200"/>
+            </StackPanel>
+        </Grid>
+
+        <GroupBox Grid.Row="2" Header="Добавить позицию" Margin="0,10,0,10">
+            <StackPanel Orientation="Horizontal" Margin="10">
+                <TextBlock Text="Транспорт: *" VerticalAlignment="Center" Width="100" Foreground="Red"/>
+                <ComboBox x:Name="cbVehicle" Width="280" Margin="0,0,10,0">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock>
+                                <TextBlock.Text>
+                                    <MultiBinding StringFormat="{}{0} — {1} {2} ({3})">
+                                        <Binding Path="serial_number"/>
+                                        <Binding Path="vehicle_models.brand"/>
+                                        <Binding Path="vehicle_models.model"/>
+                                        <Binding Path="rental_points.point_name"/>
+                                    </MultiBinding>
+                                </TextBlock.Text>
+                            </TextBlock>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <TextBlock Text="Тариф: *" VerticalAlignment="Center" Width="80" Foreground="Red"/>
+                <ComboBox x:Name="cbTariff" Width="200" Margin="0,0,10,0"
+                          DisplayMemberPath="tariff_name"/>
+
+                <TextBlock Text="Часов: *" VerticalAlignment="Center" Width="70" Foreground="Red"/>
+                <TextBox x:Name="txtHours" Width="80" Margin="0,0,10,0"/>
+
+                <Button Content="Добавить"
+                        Width="120" Height="30"
+                        Background="Green" Foreground="White"
+                        Click="AddItem_Click"/>
+            </StackPanel>
+        </GroupBox>
+
+        <DataGrid x:Name="dgItems"
+                  Grid.Row="3"
+                  Margin="0,5"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  Height="200"
+                  VerticalScrollBarVisibility="Auto">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Транспорт"
+                                    Binding="{Binding VehicleText}" Width="*"/>
+                <DataGridTextColumn Header="Тариф"
+                                    Binding="{Binding TariffName}" Width="150"/>
+                <DataGridTextColumn Header="Часов"
+                                    Binding="{Binding RentalHours}" Width="80"/>
+                <DataGridTextColumn Header="Начало"
+                                    Binding="{Binding StartDateText}" Width="120"/>
+                <DataGridTextColumn Header="Конец"
+                                    Binding="{Binding EndDateText}" Width="120"/>
+                <DataGridTextColumn Header="Цена"
+                                    Binding="{Binding FinalPriceText}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="4"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,15,0,0">
+            <TextBlock x:Name="tbTotal"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"
+                       Margin="0,0,20,0"/>
+            <Button Content="Удалить позицию"
+                    Width="150" Height="40" Margin="5"
+                    Background="#ff8080" Foreground="White"
+                    Click="RemoveItem_Click"/>
+            <Button Content="Сохранить"
+                    Width="130" Height="40" Margin="5"
+                    Background="Green" Foreground="White"
+                    Click="Save_Click"/>
+            <Button Content="Назад"
+                    Width="130" Height="40" Margin="5"
+                    Background="#AAAAAA" Foreground="White"
+                    Click="Back_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>
